@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CA Attorney Discipline Lookup</title>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<style>
+  :root { --ink:#1d2330; --muted:#5c6475; --line:#dde1e8; --accent:#1f4e8c; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:900px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font-size:1.6rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  form { display:flex; gap:8px; }
+  input[type=text] { flex:1; padding:12px 14px; font-size:1rem; border:1px solid var(--line); border-radius:8px; }
+  button { padding:12px 18px; font-size:1rem; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; margin-top:20px; }
+  .result { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
+  .result:last-child { border:0; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  #log { font:13px/1.5 ui-monospace,Menlo,monospace; color:var(--muted); white-space:pre-wrap; }
+  details { border-top:1px solid var(--line); padding:12px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.92rem; }
+  th,td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  .err { color:#a3261b; }
+  .upload { margin-top:28px; font-size:.92rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>California attorney discipline lookup</h1>
+  <p class="sub">Enter a lawyer's name or State Bar number. The app finds their public discipline documents on the State Bar site, reads them, and summarizes them.</p>
+
+  <form id="f">
+    <input id="q" type="text" placeholder="e.g. 123456 or Jane Doe" autofocus required>
+    <button id="go">Look up</button>
+  </form>
+
+  <div id="results"></div>
+  <div id="progress" class="card" hidden><strong>Working…</strong><div id="log"></div></div>
+  <div id="out"></div>
+
+  <div class="upload">
+    Already have the PDFs? <input type="file" id="files" accept="application/pdf" multiple>
+    <button id="up" type="button">Summarize uploads</button>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => (s ?? "").toString().replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md = s => window.marked ? marked.parse(s || "") : `<pre>${esc(s)}</pre>`;
+
+$("f").onsubmit = async e => {
+  e.preventDefault();
+  $("results").innerHTML = ""; $("out").innerHTML = "";
+  $("go").disabled = true;
+  try {
+    const r = await fetch("/api/search?q=" + encodeURIComponent($("q").value));
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.detail || r.statusText);
+    if (data.kind === "number") return startReport(data.results[0].bar_number);
+    if (!data.results.length) { $("results").innerHTML = `<div class="card">No attorneys found.</div>`; return; }
+    $("results").innerHTML = `<div class="card"><strong>${data.results.length} match(es)</strong>` +
+      data.results.map(x => `<div class="result"><div>${esc(x.name)} <span class="muted">#${esc(x.bar_number)} · ${esc(x.status)} · ${esc(x.city)}</span></div>
+        <button onclick="startReport('${esc(x.bar_number)}')">Review</button></div>`).join("") + `</div>`;
+  } catch (err) {
+    $("results").innerHTML = `<div class="card err">${esc(err.message)}</div>`;
+  } finally { $("go").disabled = false; }
+};
+
+async function startReport(num) {
+  $("results").innerHTML = "";
+  const r = await fetch("/api/report", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({bar_number:num})});
+  poll((await r.json()).job_id);
+}
+
+$("up").onclick = async () => {
+  const fs = $("files").files; if (!fs.length) return;
+  const fd = new FormData(); for (const f of fs) fd.append("files", f);
+  const r = await fetch("/api/upload", {method:"POST", body:fd});
+  poll((await r.json()).job_id);
+};
+
+async function poll(id) {
+  $("out").innerHTML = ""; $("progress").hidden = false; $("log").textContent = "";
+  while (true) {
+    const job = await (await fetch("/api/jobs/" + id)).json();
+    $("log").textContent = job.log.join("\n");
+    if (job.status === "done") { $("progress").hidden = true; return render(job.result); }
+    if (job.status === "error") { $("progress").hidden = true; $("out").innerHTML = `<div class="card err">Error: ${esc(job.error)}</div>`; return; }
+    await new Promise(res => setTimeout(res, 2000));
+  }
+}
+
+function render(res) {
+  const p = res.profile;
+  let html = "";
+  if (p) html += `<div class="card"><h2 style="margin-top:0">${esc(p.name)} <span class="muted">#${esc(p.bar_number)}</span></h2>
+    <div>License status: <strong>${esc(p.status || "unknown")}</strong> · <a href="${esc(p.url)}" target="_blank">State Bar profile</a></div>
+    ${p.tables.map(t => `<h4>${esc(t.heading)}</h4><table><tr>${t.columns.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>
+      ${t.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>`).join("")}</div>`;
+  html += `<div class="card">${md(res.report)}</div>`;
+  if (res.documents.length) html += `<div class="card"><h3 style="margin-top:0">Documents reviewed (${res.documents.length})</h3>` +
+    res.documents.map(d => `<details><summary>${esc(d.label || d.url)} ${d.case_number ? `<span class="muted">${esc(d.case_number)}</span>` : ""}</summary>
+      ${d.url ? (d.url.includes("discipline.calbar.ca.gov")
+        ? `<p class="muted">Original: <a href="https://discipline.calbar.ca.gov/portal/Home/Dashboard/29" target="_blank">State Bar Court portal</a> — search case ${esc(d.case_number)}</p>`
+        : `<p><a href="${esc(d.url)}" target="_blank">Open original</a></p>`) : ""}
+      ${d.error ? `<p class="err">${esc(d.error)}</p>` : ""}${md(d.summary)}</details>`).join("") + `</div>`;
+  $("out").innerHTML = html;
+}
+</script>
+</body>
+</html>

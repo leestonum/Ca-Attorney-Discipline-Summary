@@ -1,0 +1,1284 @@
+
+<script src="/portal/Scripts/portlets/portlet.roa.js"></script>
+<script src="/portal/Scripts/portlets/plugin.portlet.workspacemode.js"></script>
+
+<style type="text/css" media="print" id="roa-print-style">
+  @page {
+    size: portrait;
+  }
+</style>
+
+<script type="text/javascript">
+  //Force the document to the top on load.
+  //This was not happening automatically in Safari.
+  $(document).scrollTop(0);
+
+  $(function () {
+    RoaPage.init(
+      '/portal/Alerts/ViewAll/SubscriptionPartial',
+      '/portal/Alerts/ViewAll/ModifySubscription',
+      '/portal/Alerts/ViewAll/ModifyAllSubscriptions',
+      '/portal/MyPortal/MyPortal/BookmarkCase',
+      '/portal/Case/CaseDetail/LoadFinancialInformation?caseId=738777'
+    );
+
+    $(".document-download").each(function(i, e) {
+      var $e = $(e);
+      var newParams = {
+        caseNum: "13-O-16074",
+        locationId: "1100",
+        caseId: "15B39100C61B48DAF792A091061E2E32"
+      };
+      var docType = $e.data('doc-doctype');
+      var docName = $e.data('doc-docname');
+      var eventName = $e.closest('.portal-case-event').data('event-description');
+
+      // Each of these are added separately to keep the URL shorter if they have no value
+      if (docType) {
+        newParams.docType = docType;
+      }
+      if (docName) {
+        newParams.docName = docName;
+      }
+      if (eventName) {
+        newParams.eventName = eventName;
+      }
+
+      $e.attr('href', addQueryStringParams($e.attr("href"), newParams));
+    });
+
+    pluginWorkspaceMode.init();
+
+    TabControl.TabRenderComplete($("#PortletSummaryROA"), true);
+    // TODO: Possible 'System.NullReferenceException'        ^^^^^
+
+    /**
+     * This updates the url parameters in a URL with the given parameters
+     */
+    function addQueryStringParams(url, newParams) {
+      url = url || '';
+      var encParams = $.param(newParams);
+      if (encParams.length === 0){
+        return url;
+      }
+      var hparts = url.split('#');
+      var qparts = hparts[0].split('?');
+      if (qparts.length > 1) {
+        qparts[1] = qparts[1] + "&" + encParams;
+      } else {
+        qparts.push(encParams);
+      }
+      hparts[0] = qparts.join('?');
+      return hparts.join("#");
+    }
+  });
+</script>
+
+
+
+<div class="row" id="PortletSummaryROA"> 
+  <div class="col-md-9">
+
+<form action="/portal/Case/CaseDetail" class="register-of-actions expand-collapse-group" method="post">        <div class="noprint hidden-lg hidden-md">
+          <div class="">
+            <div class="portlet-summary portlet-summary-chrome" id="PortletSummaryROA"> 
+              <div class="row">
+                <div class="col-md-12 hidden-lg hidden-md">
+                  <div class="tyler-toggle-controller noprint ">
+                    <button class="btn btn-default pull-right" type="button"
+                            onclick="document.getElementById('PrintMenuToggle').click()">
+                      <span>
+                        Print
+                      </span>
+                    </button>
+                  </div>
+                    <span class="pull-right">&nbsp;</span>
+                    <span class="pull-right">
+
+
+<div class="portlet-summary-actions">
+
+  
+</div>
+                    </span>
+                </div>
+              </div>
+              <div class="tyler-toggle-controller noprint">
+                <a id="PrintMenuToggle" class="pseudoToggle"></a>
+              </div>
+              <div class="tyler-toggle-container tyler-hide noprint row-space">
+                <div class="hidden-lg hidden-md">
+                  <div class="panel panel-default">
+                    <div class="panel-body">
+                      <br />
+                        <div id="PrintDiv_Mobile" class="noprint print-sections">
+    <h4>Please select the sections that you would like to print</h4>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="form-check-box pull-left">
+          <input id="SelectAllSectionsChkBx_Mobile" type="checkbox" checked="checked" aria-label="Select All"/>
+          <span class="ClickThroughIE"></span>
+          <label class="ClickThroughIE">
+            Select All
+          </label>
+        </div>
+      </div>
+    </div>
+      <div class="form-check-box col-md-12 container">
+        <input id="caseInformationDiv_Print" type="checkbox" checked="checked" aria-label="Select Case Information"/>
+        <span class="ClickThroughIE"></span>
+        <label class="ClickThroughIE">Case Information</label>
+      </div>
+      <div class="form-check-box col-md-12 container">
+        <input id="CasePartiesPrintSection_Print" type="checkbox" checked="checked" aria-label="Select Party"/>
+        <span class="ClickThroughIE"></span>
+        <label class="ClickThroughIE">Party</label>
+      </div>
+      <div class="form-check-box col-md-12 container">
+        <input id="DispositionEventsPrintSection_Print" type="checkbox" checked="checked" aria-label="Select Disposition Events"/>
+        <span class="ClickThroughIE"></span>
+        <label class="ClickThroughIE">Disposition Events</label>
+      </div>
+      <div class="form-check-box col-md-12 container">
+        <input id="OtherEventsPrintSection_Print" type="checkbox" checked="checked" aria-label="Select Events and Hearings"/>
+        <span class="ClickThroughIE"></span>
+        <label class="ClickThroughIE">Events and Hearings</label>
+      </div>
+      <div class="form-check-box col-md-12 container">
+        <input id="DocumentsPrintSection_Print" type="checkbox" checked="checked" aria-label="Select Documents"/>
+        <span class="ClickThroughIE"></span>
+        <label class="ClickThroughIE">Documents</label>
+      </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <a href="#" id="SectionPrintButton_Mobile" class="row-buff btn btn-primary pull-right" role="button" style="color:white;">Print</a>
+    </div>
+  </div>
+
+
+<script type="text/javascript">
+  $("#SelectAllSectionsChkBx_Mobile").click(function () {
+    if ($("#SelectAllSectionsChkBx_Mobile").prop("checked")) {
+      $("#PrintDiv_Mobile input:checkbox").prop("checked", true);
+    }
+    else {
+      $("#PrintDiv_Mobile input:checkbox").prop("checked", false);
+    }
+  });
+
+  $("#SectionPrintButton_Mobile").click(function () {
+    $("#PrintDiv_Mobile :checkbox").each(function () {
+      try {
+        var section = '#' + this.id.replace('_Print', '');
+        if ($(this).prop('checked')) {
+          if ($(section).hasClass("noprint")) {
+            $(section).removeClass("noprint");
+          }
+        }
+        else {
+          if (!$(section).hasClass("noprint")) {
+            $(section).addClass("noprint");
+          }
+        }
+      }
+      catch (err) {
+      }
+    });
+    window.print();
+  });
+
+</script>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="portlet-summary-actions row-space">
+                <ul class="list-unstyled">
+                  <li>
+                    <div id="SubscribeContainerToggle" class="tyler-toggle-controller"></div>
+                    <div class="tyler-toggle-container tyler-shadow-outer tyler-rounded-0-0-5-5 tyler-hide panel panel-default">
+                      <div id="ajax-loader">
+                        <div class="tt-busy-indicator ng-isolate-scope">
+                          <div class="icon">
+                            <div class="rect rect1"></div>
+                            <div class="rect rect2"></div>
+                            <div class="rect rect3"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="panel-body" id="case-subscribe-container" data-user-id="1" data-case-id="738777">
+
+                      </div>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="anchor" id="CaseInformation"></a>
+        <div id="caseInformationDiv" class="section">
+          <div class="panel panel-default">
+            <div id="divCaseInformation_body" class="panel-body">
+              <div class="row" id="divCaseInformation_header">
+                <div class="col-md-12">
+                  <h1>Case Information</h1>
+                  <br />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <p class="text-primary">
+                    13-O-16074 | Smith, Andrea J
+                    <br />
+                    <br />
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-4">
+                    <p>
+                      <span class="text-muted">Case Number</span><br />
+                      13-O-16074
+                    </p>
+                </div>
+                <div class="col-md-4">
+                  <p>
+                    <span class="text-muted">Court</span><br />
+                    Los Angeles
+                  </p>
+                </div>
+                  <div class="col-md-4">
+                    <p>
+                      <span class="text-muted">Judicial Officer</span><br />
+                      Miles, Donald F
+                    </p>
+                  </div>
+              </div>
+              <div class="row">
+                <div class="col-md-4">
+                  <p>
+                    <span class="text-muted">File Date</span><br />
+                    04/01/2014
+                  </p>
+                </div>
+                <div class="col-md-4">
+                    <p>
+                      <span class="text-muted">Case Type</span><br />
+                      Original Discipline
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <p>
+                      <span class="text-muted">Case Status</span><br />
+                      Supreme Court - Closed
+                    </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+          <div id="CasePartiesPrintSection" class="section">
+            <a class="anchor" id="PartyInformation"></a>
+            
+
+<div class="panel panel-default">
+  <div id="partyInformationDiv" class="panel-body">
+    <div class="row" id="divPartyInformation_header">
+      <div class="col-md-12">
+        <h1>Party</h1>
+      </div>
+    </div>
+    <div id="divPartyInformation_body">
+
+            <div class="row row-buff tyler-span-2">
+              <div class="col-md-8">
+                  <p>
+                    <span class="text-primary">
+                      Respondent
+                      <br />
+                    </span>
+                    Smith, Andrea J
+                  </p>
+                <div style="padding-left: 10px">
+
+                </div>
+
+                  <p>
+                    <span class="text-muted">DOB</span><br />
+                    XX/XX/XXXX
+                  </p>
+
+
+
+
+
+
+
+
+                  <p>
+                    <span class="text-muted">State ID</span><br />
+                    CA 277257
+                  </p>
+
+
+
+
+                  &nbsp;
+                </div>
+
+                  <div class="col-md-4">
+                      <div class="tyler-toggle-controller open"><p class="text-primary">Active Attorneys<span class="caret"> </span><br /></p></div>
+                      <div class="tyler-toggle-container" style="display: block;">
+
+    <div style="padding-left:10px" class=tyler-bold>Pro Se</div>
+  <div>
+    <hr>
+  </div>
+                      </div>
+
+                  </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <hr>
+                </div>
+              </div>
+            <div class="row  tyler-span-2">
+              <div class="col-md-8">
+                  <p>
+                    <span class="text-primary">
+                      Prosecutor
+                      <br />
+                    </span>
+                    Office of Chief Trial Counsel
+                  </p>
+                <div style="padding-left: 10px">
+
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                  &nbsp;
+                </div>
+
+                  <div class="col-md-4">
+                      <div class="tyler-toggle-controller open"><p class="text-primary">Active Attorneys<span class="caret"> </span><br /></p></div>
+                      <div class="tyler-toggle-container" style="display: block;">
+
+    <div>
+      <div>
+        <span class="text-muted">Lead Attorney</span>
+
+          <div>
+            <div>
+              
+                Hong, Sue K.
+            </div>
+          </div>
+      </div>
+
+
+
+
+    </div>
+  <div>
+    <hr>
+  </div>
+                      </div>
+
+                  </div>
+              </div>
+
+    </div>
+  </div>
+</div>
+
+          </div>
+          <div id="DispositionEventsPrintSection" class="section">
+            <a class="anchor" id="DispositionEvents"></a>
+            
+
+
+<div class="panel panel-default">
+  <div id="dispositionInformationDiv" class="panel-body">
+    <div class="row" id="divDispositionInformation_header">
+      <div class="col-md-12">
+        <h1>Disposition Events</h1>
+      </div>
+    </div>
+    <div class="row-buff">
+
+<div class="row-buff">
+  <div class="tyler-toggle-controller open"><p class="text-primary">03/06/2015   <text>Plea</text><span class="caret"> </span></p></div>
+  <div class="tyler-toggle-container row-buff" style="display: block;">
+
+      <p>
+        <span class="text-muted">Judicial Officer</span><br />
+        Miles, Donald F
+      </p>
+
+      <div>
+
+        <div style="padding-left: 10px">
+          <div class="k-widget k-grid" id="PleasGrid17407165"><table cellspacing="0"><colgroup><col /><col /><col /></colgroup><thead class="k-grid-header"><tr><th class="k-header" data-field="Charge.ChargeOffense.ChargeNumber" data-title="Charge Number" scope="col" style="display:none"><span class="k-link">Charge Number</span></th><th class="k-header" data-field="Charge.ChargeOffense.ChargeOffenseDescription" data-title="Charge Offense Description" scope="col" style="display:none"><span class="k-link">Charge Offense Description</span></th><th class="k-header" data-field="PleaTypeId.Description" data-title="Description" scope="col" style="display:none"><span class="k-link">Description</span></th></tr></thead><tbody><tr><td>&nbsp;</td><td><div title=''></div></td><td><div title='Disbarment Due to Default'>Disbarment Due to Default</div></td></tr><tr class="k-alt"><td>&nbsp;</td><td><div title=''></div></td><td><div title='Disbarment Due to Default'>Disbarment Due to Default</div></td></tr><tr><td>&nbsp;</td><td><div title=''></div></td><td><div title='Disbarment Due to Default'>Disbarment Due to Default</div></td></tr><tr class="k-alt"><td>&nbsp;</td><td><div title=''></div></td><td><div title='Disbarment Due to Default'>Disbarment Due to Default</div></td></tr><tr><td>&nbsp;</td><td><div title=''></div></td><td><div title='Disbarment Due to Default'>Disbarment Due to Default</div></td></tr><tr class="k-alt"><td>&nbsp;</td><td><div title=''></div></td><td><div title='Disbarment Due to Default'>Disbarment Due to Default</div></td></tr><tr><td>&nbsp;</td><td><div title=''></div></td><td><div title='Disbarment Due to Default'>Disbarment Due to Default</div></td></tr></tbody></table></div><script>
+	jQuery(function(){jQuery("#PleasGrid17407165").kendoGrid({"columns":[{"title":"Charge Number","field":"Charge.ChargeOffense.ChargeNumber","encoded":true},{"title":"Charge Offense Description","field":"Charge.ChargeOffense.ChargeOffenseDescription","encoded":true},{"title":"Description","field":"PleaTypeId.Description","encoded":true}],"scrollable":false,"autoBind":false,"dataSource":{"transport":{"prefix":"PleasGrid17407165-","read":{"url":""}},"serverPaging":true,"serverSorting":true,"serverFiltering":true,"serverGrouping":true,"serverAggregates":true,"type":"aspnetmvc-server","filter":[],"schema":{"data":"Data","total":"Total","errors":"Errors","model":{"fields":{"PleaEventId":{"type":"number"},"ChargeId":{"type":"number"},"PleaTypeId":{"type":"object"},"Charge":{"type":"object"}}}}}});});
+</script>
+        </div>
+      </div>
+    <br />
+  </div>
+</div>
+
+<div class="row-buff">
+  <div class="tyler-toggle-controller open"><p class="text-primary">09/15/2015 <text>Disposition</text><span class="caret"> </span></p></div>
+  <div class="tyler-toggle-container row-buff" style="display: block;">
+
+
+
+      <div>
+        <div style="padding-left: 10px">
+          <div class="k-widget k-grid" id="CriminalDispositions17431326"><table cellspacing="0"><colgroup><col /><col /><col /></colgroup><thead class="k-grid-header"><tr><th class="k-header" data-field="Charge.ChargeOffense.ChargeNumber" data-title="Charge Number" scope="col" style="display:none"><span class="k-link">Charge Number</span></th><th class="k-header" data-field="Charge.ChargeOffense.ChargeOffenseDescription" data-title="Charge Offense Description" scope="col" style="display:none"><span class="k-link">Charge Offense Description</span></th><th class="k-header" data-field="CriminalDispositionTypeId.Description" data-title="Description" scope="col" style="display:none"><span class="k-link">Description</span></th></tr></thead><tbody><tr><td>&nbsp;</td><td><div title=''></div></td><td><div title='No Review'>No Review</div></td></tr><tr class="k-alt"><td>&nbsp;</td><td><div title=''></div></td><td><div title='No Review'>No Review</div></td></tr><tr><td>&nbsp;</td><td><div title=''></div></td><td><div title='No Review'>No Review</div></td></tr><tr class="k-alt"><td>&nbsp;</td><td><div title=''></div></td><td><div title='No Review'>No Review</div></td></tr><tr><td>&nbsp;</td><td><div title=''></div></td><td><div title='No Review'>No Review</div></td></tr><tr class="k-alt"><td>&nbsp;</td><td><div title=''></div></td><td><div title='No Review'>No Review</div></td></tr><tr><td>&nbsp;</td><td><div title=''></div></td><td><div title='No Review'>No Review</div></td></tr></tbody></table></div><script>
+	jQuery(function(){jQuery("#CriminalDispositions17431326").kendoGrid({"columns":[{"title":"Charge Number","field":"Charge.ChargeOffense.ChargeNumber","encoded":true},{"title":"Charge Offense Description","field":"Charge.ChargeOffense.ChargeOffenseDescription","encoded":true},{"title":"Description","field":"CriminalDispositionTypeId.Description","encoded":true}],"scrollable":false,"autoBind":false,"dataSource":{"transport":{"prefix":"CriminalDispositions17431326-","read":{"url":""}},"serverPaging":true,"serverSorting":true,"serverFiltering":true,"serverGrouping":true,"serverAggregates":true,"type":"aspnetmvc-server","filter":[],"schema":{"data":"Data","total":"Total","errors":"Errors","model":{"fields":{"CriminalDispositionEventId":{"type":"number"},"ChargeID":{"type":"number"},"CriminalDispositionTypeId":{"type":"object"},"Charge":{"type":"object"}}}}}});});
+</script>
+        </div>
+      </div>
+    <br />
+  </div>
+</div>
+
+<div class="row-buff">
+  <div class="tyler-toggle-controller open">
+    <p class="text-primary">
+      09/15/2015
+
+      Disbarment
+
+
+        <span class="caret"> </span>
+    </p>
+  </div>
+
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <div>
+      <div style="padding-left: 10px">
+        <div class="k-widget k-grid" id="SentenceCharges21918"><table cellspacing="0"><colgroup><col /><col /><col /></colgroup><thead class="k-grid-header"><tr><th class="k-header" data-field="Charge.ChargeOffense.ChargeNumber" data-title="Charge Number" scope="col" style="display:none"><span class="k-link">Charge Number</span></th><th class="k-header" data-field="Charge.ChargeOffense.ChargeOffenseDescription" data-title="Charge Offense Description" scope="col" style="display:none"><span class="k-link">Charge Offense Description</span></th><th class="k-header" data-field="ChargeId" data-title="Charge Id" scope="col" style="display:none"><span class="k-link">Charge Id</span></th></tr></thead><tbody><tr><td>&nbsp;</td><td><div title=''></div></td><td><div title='Disbarment'>Disbarment</div></td></tr><tr class="k-alt"><td>&nbsp;</td><td><div title=''></div></td><td><div title='Disbarment'>Disbarment</div></td></tr><tr><td>&nbsp;</td><td><div title=''></div></td><td><div title='Disbarment'>Disbarment</div></td></tr><tr class="k-alt"><td>&nbsp;</td><td><div title=''></div></td><td><div title='Disbarment'>Disbarment</div></td></tr><tr><td>&nbsp;</td><td><div title=''></div></td><td><div title='Disbarment'>Disbarment</div></td></tr><tr class="k-alt"><td>&nbsp;</td><td><div title=''></div></td><td><div title='Disbarment'>Disbarment</div></td></tr><tr><td>&nbsp;</td><td><div title=''></div></td><td><div title='Disbarment'>Disbarment</div></td></tr></tbody></table></div><script>
+	jQuery(function(){jQuery("#SentenceCharges21918").kendoGrid({"columns":[{"title":"Charge Number","field":"Charge.ChargeOffense.ChargeNumber","encoded":true},{"title":"Charge Offense Description","field":"Charge.ChargeOffense.ChargeOffenseDescription","encoded":true},{"title":"Charge Id","field":"ChargeId","encoded":true}],"scrollable":false,"autoBind":false,"dataSource":{"transport":{"prefix":"SentenceCharges21918-","read":{"url":""}},"serverPaging":true,"serverSorting":true,"serverFiltering":true,"serverGrouping":true,"serverAggregates":true,"type":"aspnetmvc-server","filter":[],"schema":{"data":"Data","total":"Total","errors":"Errors","model":{"fields":{"SentenceId":{"type":"number"},"ChargeId":{"type":"number"},"OffenseHistoryId":{"type":"number"},"Charge":{"type":"object"}}}}}});});
+</script>
+      </div>
+    </div>
+    <hr />
+
+<table width="100%" style="table-layout: fixed;" cellspacing="0" cellpadding="0">
+    <colgroup>
+        <col width="20">
+        <col width="*">
+    </colgroup>
+    <tbody>
+        <tr>
+            <td class="ssMenuText ssSmallText" colspan="2">
+                <p class="text-primary">
+                    Condition - Adult
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td class="ssMenuText ssSmallText">
+                    <p>
+                        <span class="tyler-color-muted">1.</span>
+
+                        <text style="white-space:normal">Rule 9.20, 10/15/2015, Active 10/15/2015</text>
+                    </p>
+                
+            </td>
+        </tr>
+</table>      <br />
+      <hr />
+
+    </div>
+</div>
+
+    </div>
+  </div>
+</div>
+          </div>
+          <div id="OtherEventsPrintSection" class="section">
+            <a class="anchor" id="OtherEvents"></a>
+            
+
+<div class="panel panel-default">
+  <div id="eventsInformationDiv" class="panel-body">
+    <div class="row" id="divEventsInformation_header">
+      <div class="col-md-12">
+        <h1>Events and Hearings</h1><br />
+      </div>
+    </div>
+    <ul class="list-group">
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Matter Made Public">
+    <div>
+      <p class="text-primary">
+        04/01/2014   Matter Made Public
+        
+      </p>
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Proof of Service">
+    <div>
+      <p class="text-primary">
+        04/01/2014   Proof of Service
+        
+      </p>
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Activity Initiating Document">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        04/01/2014   Activity Initiating Document
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-12 col-md-12">
+      <span class="text-muted">Comment</span><br />
+      Text: NOTICE OF DISCIPLINARY CHARGES Judge/Staff/Party: DTC, OCTC
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Activity Notice">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        04/04/2014   Activity Notice
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-12 col-md-12">
+      <span class="text-muted">Comment</span><br />
+      Text: NOTICE OF ASSIGNMENT AND NOTICE OF INITI AL STATUS CONFERENCE Judge/Staff/Party: Cleaver, Tamar
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+
+<div>
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        05/05/2014
+        Status Conference
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p>
+      <span class="text-muted">Original Type</span><br />
+      Status Conference
+    </p>
+    <p>
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+      <p>
+        <span class="text-muted">Hearing Time</span><br />
+        10:30 AM
+      </p>
+      <p>
+        <span class="text-muted">Result</span><br />
+        Held - Ordered to PTC
+      </p>
+    <p>
+      <span class="text-muted">Comment</span><br />
+      Notes:                   Set:                    04/04/2014 Served:                  Time Spent (Actual):    0.25 Time Spent (Estimated): 0.00 Assigned Staff:         Luthi Rose Type:                   A Activity Code:
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Activity Order">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        05/06/2014   Activity Order
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+    <p class="col-sm-9 col-md-9">
+      <span class="text-muted">Comment</span><br />
+      Text: ORDER RE: TRIAL DATE, PRETRIAL CONFERENC E, TRIAL PREPARATION REQUIREMENTS Judge/Staff/Party: Miles, Donald
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Motion for Default Pursuant to Rule 5.80 or 5.81">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        05/19/2014   Motion for Default Pursuant to Rule 5.80 or 5.81
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+    <p class="col-sm-9 col-md-9">
+      <span class="text-muted">Comment</span><br />
+      Written - READY FOR RULING 6/4/14
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Response Due">
+    <div>
+      <p class="text-primary">
+        05/19/2014   Response Due
+        
+      </p>
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Disposition Transfer Inactive 6007(e)">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        06/09/2014   Disposition Transfer Inactive 6007(e)
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Disposition Served">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        06/09/2014   Disposition Served
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Ruling on Motion - Granted">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        06/09/2014   Ruling on Motion - Granted
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+
+<div>
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        06/30/2014
+        Pre-Trial Conference
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p>
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+      <p>
+        <span class="text-muted">Hearing Time</span><br />
+        10:00 AM
+      </p>
+      <p>
+        <span class="text-muted">Cancel Reason</span><br />
+        Not Held - Default Entered
+      </p>
+    <p>
+      <span class="text-muted">Comment</span><br />
+      Notes:                   Set:                    05/05/2014 Served:                  Time Spent (Actual):    0.00 Time Spent (Estimated): 0.00 Assigned Staff:         Luthi Rose Type:                   A Activity Code:
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+
+<div>
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        07/09/2014
+        Hearing / Formal (Disciplinary/Regulatory)
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p>
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+      <p>
+        <span class="text-muted">Hearing Time</span><br />
+        9:30 AM
+      </p>
+      <p>
+        <span class="text-muted">Cancel Reason</span><br />
+        Not Held - Default Entered
+      </p>
+    <p>
+      <span class="text-muted">Comment</span><br />
+      Notes:                   Set:                    05/05/2014 Served:                  Time Spent (Actual):    0.00 Time Spent (Estimated): 0.00 Assigned Staff:         Luthi Rose Type:                   A Activity Code:
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Motion for Petition for Disbarment">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        12/19/2014   Motion for Petition for Disbarment
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+    <p class="col-sm-9 col-md-9">
+      <span class="text-muted">Comment</span><br />
+      Written - 4/15/15 DECISION DUE
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Response Due">
+    <div>
+      <p class="text-primary">
+        12/19/2014   Response Due
+        
+      </p>
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Activity Order">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        01/15/2015   Activity Order
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+    <p class="col-sm-9 col-md-9">
+      <span class="text-muted">Comment</span><br />
+      Text: ORDER SUBMITTING DEFAULT MATTER FOR DECI SION Judge/Staff/Party: Miles, Donald
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Disposition Submitted for Decision">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        01/15/2015   Disposition Submitted for Decision
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+    <p class="col-sm-9 col-md-9">
+      <span class="text-muted">Comment</span><br />
+      Plus Days: 90
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Disposition Disbarment Due to Default">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        03/06/2015   Disposition Disbarment Due to Default
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Disposition Served">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        03/06/2015   Disposition Served
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Disposition Transfer Inactive 6007(c)">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        03/06/2015   Disposition Transfer Inactive 6007(c)
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Disposition Served">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        03/06/2015   Disposition Served
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Ruling on Motion - Granted">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        03/06/2015   Ruling on Motion - Granted
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Miles, Donald F
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Transmittal of Recommendation to Supreme Court">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        05/13/2015   Transmittal of Recommendation to Supreme Court
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Court, Supreme
+    </p>
+    <p class="col-sm-9 col-md-9">
+      <span class="text-muted">Comment</span><br />
+      Plus Days: 60
+    </p>
+
+    </div>
+</div>
+
+        </li>
+        <li class="list-group-item">
+
+<div class="portal-case-event" data-event-description="Disposition Disbarment">
+    <div class="tyler-toggle-controller open">
+      <p class="text-primary">
+        09/15/2015   Disposition Disbarment
+        
+        <span class="caret"> </span>
+      </p>
+    </div>
+    <div class="tyler-toggle-container row-buff" style="display:block;overflow:hidden">
+          <p class="col-sm-3 col-md-3">
+      <span class="text-muted">Judicial Officer</span><br />
+      Court, Supreme
+    </p>
+
+    </div>
+</div>
+
+        </li>
+    </ul>
+  </div>
+</div>
+
+          </div>
+          <div id="DocumentsPrintSection" class="section">
+            <a class="anchor" id="Documents"></a>
+            <div class="panel panel-default">
+              <div class="panel-body">
+                <h1>Documents</h1><br />
+                
+<section id="documentsInformationDiv" class="roa case-information tyler-rounded-5 tyler-shadow-outer-below">
+  
+  <div id="divDocumentsInformation_body" class="roa-entry tyler-toggle-container">
+
+
+
+<p>
+    <a data-dialog-width="819"
+       class="btn btn-default document-download"
+       data-dialog-title="Document Viewer"
+       data-doc-doctype="Disposing Document"
+       data-doc-docname="Supreme Court Order"
+       data-doc-doctypeid="266"
+       id="docLink_961EBD8ED080A7F0CD9E067AEBA04B7B"
+       href="/portal/DocumentViewer/Display?eid=961EBD8ED080A7F0CD9E067AEBA04B7B&amp;docTypeId=266" 
+       target="_blank"
+       style="margin-right: 10px;">
+        View Document
+    </a>
+  <span class="text-muted">
+      Supreme Court Order
+  </span>
+</p>
+
+
+
+<p>
+    <a data-dialog-width="819"
+       class="btn btn-default document-download"
+       data-dialog-title="Document Viewer"
+       data-doc-doctype="Disposing Document"
+       data-doc-docname="Decision and Order of Involuntary Inactive Enrollment"
+       data-doc-doctypeid="266"
+       id="docLink_CEDAB67CF60835672CBAC6E1A77F4EE0"
+       href="/portal/DocumentViewer/Display?eid=CEDAB67CF60835672CBAC6E1A77F4EE0&amp;docTypeId=266" 
+       target="_blank"
+       style="margin-right: 10px;">
+        View Document
+    </a>
+  <span class="text-muted">
+      Decision and Order of Involuntary Inactive Enrollment
+  </span>
+</p>
+
+
+
+<p>
+    <a data-dialog-width="819"
+       class="btn btn-default document-download"
+       data-dialog-title="Document Viewer"
+       data-doc-doctype="Initial Pleading/Response"
+       data-doc-docname="Notice of Disciplinary Charges"
+       data-doc-doctypeid="268"
+       id="docLink_D96BF7BCE1F6B7D84BB4A69C444C9C09"
+       href="/portal/DocumentViewer/Display?eid=D96BF7BCE1F6B7D84BB4A69C444C9C09&amp;docTypeId=268" 
+       target="_blank"
+       style="margin-right: 10px;">
+        View Document
+    </a>
+  <span class="text-muted">
+      Notice of Disciplinary Charges
+  </span>
+</p>
+  </div>
+</section>
+
+              </div>
+            </div>
+          </div>
+</form>      <p class="noprint" style="height:750px;"></p>
+
+    <div style="display: none;" id="SmartSearch3rdTab"></div>
+
+  </div>
+
+  <div class="col-md-3 hidden-sm hidden-xs">
+    <div class="sidebar affix" style="top: auto;">
+      <p>
+        <div class="tyler-toggle-controller noprint row">
+          <div class="col-md-12">
+            <button class="btn btn-default btn-block" type="button"
+                    onclick="toggleElementVisible('PrintMask'); toggleElementVisible('PrintNav');">
+              <span>
+                Print
+              </span>
+            </button>
+          </div>
+        </div>
+      </p>
+      <div id="PrintNav" class="tyler-hide row noprint">
+        <div class="col-md-12">
+          <div class="panel panel-default print-dialog">
+            <div class="panel-body">
+              <br />
+                <div id="PrintDiv" class="noprint print-sections">
+    <h4>Please select the sections that you would like to print</h4>
+    <div class="row">
+      <div class="col-md-12">
+        <div class="form-check-box pull-left">
+          <input id="SelectAllSectionsChkBx" type="checkbox" checked="checked" aria-label="Select All"/>
+          <span class="ClickThroughIE"></span>
+          <label class="ClickThroughIE">
+            Select All
+          </label>
+        </div>
+      </div>
+    </div>
+      <div class="form-check-box col-md-12 container">
+        <input id="caseInformationDiv_Print" type="checkbox" checked="checked" aria-label="Select Case Information"/>
+        <span class="ClickThroughIE"></span>
+        <label class="ClickThroughIE">Case Information</label>
+      </div>
+      <div class="form-check-box col-md-12 container">
+        <input id="CasePartiesPrintSection_Print" type="checkbox" checked="checked" aria-label="Select Party"/>
+        <span class="ClickThroughIE"></span>
+        <label class="ClickThroughIE">Party</label>
+      </div>
+      <div class="form-check-box col-md-12 container">
+        <input id="DispositionEventsPrintSection_Print" type="checkbox" checked="checked" aria-label="Select Disposition Events"/>
+        <span class="ClickThroughIE"></span>
+        <label class="ClickThroughIE">Disposition Events</label>
+      </div>
+      <div class="form-check-box col-md-12 container">
+        <input id="OtherEventsPrintSection_Print" type="checkbox" checked="checked" aria-label="Select Events and Hearings"/>
+        <span class="ClickThroughIE"></span>
+        <label class="ClickThroughIE">Events and Hearings</label>
+      </div>
+      <div class="form-check-box col-md-12 container">
+        <input id="DocumentsPrintSection_Print" type="checkbox" checked="checked" aria-label="Select Documents"/>
+        <span class="ClickThroughIE"></span>
+        <label class="ClickThroughIE">Documents</label>
+      </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <a href="#" id="SectionPrintButton" class="row-buff btn btn-primary pull-right" role="button" style="color:white;">Print</a>
+    </div>
+  </div>
+
+
+<script type="text/javascript">
+  $("#SelectAllSectionsChkBx").click(function () {
+    if ($("#SelectAllSectionsChkBx").prop("checked")) {
+      $("#PrintDiv input:checkbox").prop("checked", true);
+    }
+    else {
+      $("#PrintDiv input:checkbox").prop("checked", false);
+    }
+  });
+
+  $("#SectionPrintButton").click(function () {
+    $("#PrintDiv :checkbox").each(function () {
+      try {
+        var section = '#' + this.id.replace('_Print', '');
+        if ($(this).prop('checked')) {
+          if ($(section).hasClass("noprint")) {
+            $(section).removeClass("noprint");
+          }
+        }
+        else {
+          if (!$(section).hasClass("noprint")) {
+            $(section).addClass("noprint");
+          }
+        }
+      }
+      catch (err) {
+      }
+    });
+    window.print();
+  });
+
+</script>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="PrintMask">
+                  <p>
+            <div class="row">
+              <div class="col-md-12">
+
+
+<div class="portlet-summary-actions">
+
+  
+</div>
+              </div>
+            </div>
+          </p>
+        <div class="row">
+          <div class="col-md-12">
+            
+    <nav id="mysidebar" class="bs-docs-sidebar hidden-print hidden-xs hidden-sm">
+      <div>
+        <ul class="nav bs-docs-sidenav">
+            <li><a href="#CaseInformation">Case Information</a></li>
+            <li><a href="#PartyInformation">Party</a></li>
+            <li><a href="#DispositionEvents">Disposition Events</a></li>
+            <li><a href="#OtherEvents">Events and Hearings</a></li>
+            <li><a href="#Documents">Documents</a></li>
+        </ul>
+        <a id="BackToTop" class="back-to-top" href="#top">Back to top</a>
+      </div>
+    </nav>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  $(document).ready(function(){
+    $("#divFinancialInformation_header").click();
+  });
+
+  function toggleElementVisible (id){
+    if($("#"+id).hasClass("tyler-hide"))
+    {
+      $("#"+id).removeClass("tyler-hide");
+    }
+    else
+    {
+      $("#"+id).addClass("tyler-hide");
+    }
+  }
+</script>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               

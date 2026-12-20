@@ -1,0 +1,112 @@
+<!-- [GridResults] -->
+
+
+<script src="/portal/Scripts/portlets/SmartSearch/portlet.smartSearchResults.js"></script>
+
+<script type="text/javascript">
+  var smartSearchGridResultsObj = null;
+  var usePersonaCaseSummary = "False" == "True" ? true : false;
+  $(function () {
+    smartSearchGridResultsObj = new SmartSearchGridResults();
+    smartSearchGridResultsObj.init('/portal/SmartSearch/Warrant/LoadWarrantData', '/portal/SmartSearch/Judgment/LoadJudgmentData', '/portal/SmartSearch/ProtectionOrder/LoadProtectionOrderDetail');
+  });
+</script>
+
+
+
+<div class="row" style="margin-bottom:10px;">
+  <div class="col-md-12">
+    
+
+
+
+<button class="btn btn-default pull-right noprint " type="button"
+        onclick="window.print();">Print</button>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="portlet-container">
+      <div class="expand-collapse-group" id="SmartSearchResults">
+
+        
+
+          <a class="anchor" id="CaseResults"></a>
+          <div class="section" id="CasesSection">
+            <span id="BusyIndicator"></span>
+            <div class="panel panel-default">
+              <div class="panel-body">
+                <h1>Cases</h1>
+                <!-- [CaseGrid] -->
+
+<header class="tyler-toggle-controller open">
+  <a class="pseudoToggle">&nbsp;</a>
+</header>
+
+<div id="CasesContainer" class="tyler-toggle-container tyler-padding-15" style="display: block">
+  <!-- [CaseGridPartial] -->
+
+
+<script type="text/javascript">
+  (function() {
+    window.odyPortal = window.odyPortal || {};
+    window.odyPortal.smartSearchCaseChargesEndpointURL = 'https://discipline.calbar.ca.gov/portal/SmartSearch/SmartSearchResults/CaseCharges';
+    window.odyPortal.smartSearchResultCaseIDs = '';
+    window.odyPortal.smartSearchShowChargesAndDispositions = 'False' === 'True' ? true : false;
+  })();
+
+</script>
+  <div class="cases-container">
+<div class="k-widget k-grid can-morph-to-card" id="CasesGrid"><table cellspacing="0"><colgroup><col /><col /><col /><col /><col /></colgroup><thead class="k-grid-header"><tr><th class="k-header" data-configurable-grid="True" data-field="CaseNumber" data-title="Case Number" scope="col"><a class="k-link" href="/portal/SmartSearch/SmartSearchResults?CasesGrid-sort=CaseNumber-asc">Case Number</a></th><th class="k-header" data-configurable-grid="True" data-field="Style" data-title="Style / Defendant" scope="col"><a class="k-link" href="/portal/SmartSearch/SmartSearchResults?CasesGrid-sort=Style-asc">Style / Defendant</a></th><th class="k-header" data-configurable-grid="True" data-field="FileDate" data-title="File Date" scope="col"><a class="k-link" href="/portal/SmartSearch/SmartSearchResults?CasesGrid-sort=FileDate-asc">File Date</a></th><th class="k-header" data-configurable-grid="True" data-field="CaseTypeId.Description" data-title="Type" scope="col"><a class="k-link" href="/portal/SmartSearch/SmartSearchResults?CasesGrid-sort=CaseTypeId.Description-asc">Type</a></th><th class="k-header" data-configurable-grid="True" data-field="CaseStatusId.Description" data-title="Status" scope="col"><a class="k-link" href="/portal/SmartSearch/SmartSearchResults?CasesGrid-sort=CaseStatusId.Description-asc">Status</a></th><th class="k-header" data-configurable-grid="True" data-field="LocationName" data-title="Location" scope="col" style="display:none"><a class="k-link" href="/portal/SmartSearch/SmartSearchResults?CasesGrid-sort=LocationName-asc">Location</a></th><th class="k-header" data-configurable-grid="True" data-field="DefendantName" data-title="Party Name" scope="col" style="display:none"><a class="k-link" href="/portal/SmartSearch/SmartSearchResults?CasesGrid-sort=DefendantName-asc">Party Name</a></th><th class="k-header" data-configurable-grid="True" data-field="PartyTypeKey" data-title="Party Type" scope="col" style="display:none"><a class="k-link" href="/portal/SmartSearch/SmartSearchResults?CasesGrid-sort=PartyTypeKey-asc">Party Type</a></th></tr></thead><tbody><tr><td class="card-heading party-case-caseid owa-break-all"><a class="caseLink" data-caseid="A53CC06B5625783A088A09466AD6A08D" data-caseid-num="0">SBC-25-O-30981</a></td><td class="card-subheading party-case-style">Nguyen, Katherine Ngoc</td><td class="card-data party-case-filedate" data-label="File Date">11/13/2025 12:00:00 AM</td><td class="card-data party-case-type" data-label="Type"><div class="big-search-type" title="Original Discipline">Original Discipline</div></td><td class="card-data party-case-status" data-label="Status">Supreme Court - Closed</td><td class="card-data party-case-location" data-label="Location" style="display:none">Los Angeles</td><td class="card-data party-case-partyname" data-label="Party Name" style="display:none">Nguyen, Katherine Ngoc</td><td class="card-data" data-label="Party Type" style="display:none">Defendant</td></tr></tbody></table></div><script>
+	jQuery(function(){jQuery("#CasesGrid").kendoGrid({"dataBound":smartSearchGridResultsObj.casesGridDataBound,"columns":[{"title":"Case Number","attributes":{"class":"card-heading party-case-caseid owa-break-all"},"menu":false,"template":"#=window.odyPortal.kendoUtils.makeClientTemplate(\u0027CaseNumber\u0027, data)#","field":"CaseNumber","encoded":true},{"title":"Style / Defendant","attributes":{"class":"card-subheading party-case-style"},"template":"#=window.odyPortal.kendoUtils.makeClientTemplate(\u0027Style\u0027, data)#","field":"Style","encoded":true},{"title":"File Date","attributes":{"class":"card-data party-case-filedate","data-label":"File Date"},"template":"#=window.odyPortal.kendoUtils.makeClientTemplate(\u0027FileDateText\u0027, data)#","field":"FileDate","encoded":true},{"title":"Type","attributes":{"class":"card-data party-case-type","data-label":"Type"},"field":"CaseTypeId.Description","encoded":true},{"title":"Status","attributes":{"class":"card-data party-case-status","data-label":"Status"},"field":"CaseStatusId.Description","encoded":true},{"title":"Location","attributes":{"class":"card-data party-case-location","data-label":"Location"},"hidden":true,"field":"LocationName","encoded":true},{"title":"Party Name","attributes":{"class":"card-data party-case-partyname","data-label":"Party Name"},"hidden":true,"field":"DefendantName","encoded":true},{"title":"Party Type","attributes":{"class":"card-data","data-label":"Party Type"},"hidden":true,"field":"PartyTypeKey","encoded":true}],"sortable":true,"filterable":true,"columnMenu":true,"scrollable":false,"dataSource":{"transport":{"read":{"url":""}},"type":"aspnetmvc-ajax","schema":{"data":"Data","total":"Total","errors":"Errors","model":{"fields":{"NodeID":{"type":"string"},"LocationName":{"type":"string"},"CaseId":{"type":"number","defaultValue":null},"EncryptedCaseId":{"type":"string"},"Charges":{"type":"object"},"CaseLoadUrl":{"type":"string"},"CaseNumber":{"type":"string"},"Style":{"type":"string"},"FileDate":{"type":"date"},"FileDateText":{"type":"string"},"CaseTypeId":{"type":"object"},"CaseStatusId":{"type":"object"},"DefendantName":{"type":"string"},"CaseCategoryKey":{"type":"string"},"DateOfBirth":{"type":"string"},"PartyTypeKey":{"type":"string"},"DoBSortKey":{"editable":false,"type":"date"}}}},"data":{"Data":[{"NodeID":"1100","LocationName":"Los Angeles","CaseId":0,"EncryptedCaseId":"A53CC06B5625783A088A09466AD6A08D","Charges":[],"CaseLoadUrl":"https://discipline.calbar.ca.gov/portal/Case/CaseDetail?eid=A53CC06B5625783A088A09466AD6A08D\u0026tabIndex=3","CaseNumber":"SBC-25-O-30981","Style":"Nguyen, Katherine Ngoc","FileDate":"\/Date(1763020800000)\/","FileDateText":"11/13/2025","CaseTypeId":{"Word":"O","Description":"Original Discipline","HasValue":true},"CaseStatusId":{"Word":"SC","Description":"Supreme Court - Closed","HasValue":true},"DefendantName":"Nguyen, Katherine Ngoc","CaseCategoryKey":"CR","DateOfBirth":"XX/XX/XXXX","PartyTypeKey":"Defendant","DoBSortKey":"\/Date(-62135568000000)\/"}],"Total":1}},"detailTemplate":kendo.template($('#KendoChargeAndDispositionTemplate').html())});});
+</script>
+
+      </div>
+  <script type="text/javascript">
+    jQuery(function () {
+      var grid = jQuery("#CasesGrid").data('kendoGrid');
+      grid.dataSource.sort([{
+        field: "FileDate",
+        dir: "desc"
+      }]);
+      grid.dataSource.read();
+      grid.refresh();
+    });
+  </script>
+      
+<script id="KendoChargeAndDispositionTemplate" type="text/kendo-tmpl">
+  <div id="disposition-#=EncryptedCaseId#" class="kendo-charge-and-disposition-template"></div>
+</script>
+
+<!-- /[CaseGridPartial] -->
+
+</div>
+
+<!-- /[CaseGrid] -->
+
+              </div>
+            </div>
+          </div>
+
+
+
+      </div>
+    </div>
+      <p style="height:500px;"></p>
+  </div>
+</div>
+<script type="text/javascript">
+
+  function toggleElementVisible(id) {
+    if ($("#" + id).hasClass("tyler-hide")) {
+      $("#" + id).removeClass("tyler-hide");
+    }
+    else {
+      $("#" + id).addClass("tyler-hide");
+    }
+  }
+</script>
+
+<!-- /[GridResults] -->
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
